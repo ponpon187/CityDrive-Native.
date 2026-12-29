@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.22.1)
+project(core CXX)
+set(G ${ANDROID_NDK}/sources/android/native_app_glue)
+enable_language(C)
+add_library(core SHARED main.cpp ${G}/android_native_app_glue.c)
+target_include_directories(core PRIVATE ${G})
+target_link_options(core PRIVATE -u ANativeActivity_onCreate)
+target_link_libraries(core android log vulkan)
